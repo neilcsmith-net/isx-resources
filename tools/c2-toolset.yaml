@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://isx.run/schema/tool.json
+name: c2-toolset
+description: Miscellaneous tools
+
+packages:
+  - nano
+  - tree
+  - unzip

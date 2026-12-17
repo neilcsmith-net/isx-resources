@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://isx.run/schema/template.json
+name: tpl-praxiscore
+description: PraxisCORE development
+parent: tpl-c2dev
+
+gui: true
+
+tools:
+  - mistral-vibe
+  - git-config: {email: neilcsmith.net@googlemail.com}
+
+repos:
+  - url: https://github.com/praxis-live/praxiscore.git
+
+host-resources:
+  - source: /usr/lib/praxis-live
+    path: ~/tools/praxis-live

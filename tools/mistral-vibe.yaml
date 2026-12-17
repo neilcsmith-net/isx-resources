@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://isx.run/schema/tool.json
+name: mistral-vibe
+description: Mistral Vibe CLI coding agent
+
+packages:
+  - uv
+  - python3.14
+
+run_as_user:
+  - uv tool install --python 3.14 mistral-vibe
+
+env:
+  - name: MISTRAL_API_KEY
+    value: mistral_placeholder
+
+verify: vibe --version
+
+proxy:
+  config-namespace: mistral
+  placeholders:
+    - env: MISTRAL_API_KEY
+      prefix: mistral_
+  configuration:
+    api-key:
+      config-path: "api-key"
+      description: "Mistral API key"
+      secret: true
+      check:
+        url: "https://api.mistral.ai/v1/models"
+  auth:
+    - domains:
+        - api.mistral.ai
+      type: bearer
+      token: "${api-key}"

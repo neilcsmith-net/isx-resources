@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://isx.run/schema/tool.json
+name: xwayland-satellite
+description: XWayland Satellite and helper script for running X11 apps
+
+packages:
+  - xwayland-satellite
+
+files:
+  - path: /home/agentuser/bin/xsat
+    owner: agentuser:agentuser
+    mode: "0755"
+    content: |
+      #!/usr/bin/env bash
+      if [ ! $(pidof xwayland-satellite) ] ; then
+        (setsid --fork xwayland-satellite >& /dev/null < /dev/null) & sleep 2
+      fi
+      export DISPLAY=:0
+      (setsid --fork "$@" >& /dev/null < /dev/null)
+

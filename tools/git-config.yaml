@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://isx.run/schema/tool.json
+name: git-config
+description: Setup .gitconfig
+
+parameters:
+  email:
+    type: string
+    
+files:
+  - path: /home/agentuser/.gitconfig
+    content: |
+      [user]
+          name = Neil C Smith
+          email = ${param_email}
